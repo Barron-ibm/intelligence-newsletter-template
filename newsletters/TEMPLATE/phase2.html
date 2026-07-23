@@ -1,0 +1,491 @@
+<!-- ============================================================
+     SE HORIZON — PHASE 2 TEMPLATE (INTEL BRIEF)
+     
+     This is a blank template. Bob generates one full page per
+     account from ACCOUNTS.md + Tavily research.
+     
+     The COVER PAGE and one SAMPLE ACCOUNT PAGE are shown below.
+     Bob will add all remaining account pages when it generates.
+     
+     DO NOT edit account content here — edit ACCOUNTS.md and
+     let Bob regenerate. You CAN edit the CSS/design.
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- UPDATE: Replace territory name -->
+<title>SE Horizon | Intel Brief | [TERRITORY NAME]</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.6;background:#0f1c3a;color:#1f2328;}
+a{text-decoration:none;}
+
+/* ── PAGE SHELL ── */
+.page{max-width:900px;margin:0 auto 40px;background:#fff;overflow:hidden;box-shadow:0 4px 32px rgba(0,0,0,0.35);}
+
+/* ── TOP BLACK BAR ── */
+.top-bar{background:#000;height:8px;width:100%;}
+
+/* ── SCROLLABLE NAV (every account page has this) ── */
+/* Bob generates this with all accounts, active one highlighted */
+.page-nav a{display:inline-block;font-size:10px;font-weight:700;color:rgba(255,255,255,0.65);padding:9px 13px;white-space:nowrap;flex-shrink:0;}
+.page-nav a.active{color:#fff;background:rgba(255,255,255,0.1);}
+.page-nav a.new-acct{color:#6ee08a;}
+
+/* ── ACCOUNT HEADER ── */
+.acct-header-row{display:flex;align-items:center;gap:20px;padding:20px 28px;border-bottom:1px solid #e5e7eb;background:#fff;}
+.acct-logo-cell{min-width:100px;display:flex;align-items:center;justify-content:center;}
+.acct-logo-img{max-width:90px;max-height:56px;object-fit:contain;mix-blend-mode:multiply;}
+.logo-svg-placeholder{width:72px;height:48px;background:#0f62fe;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;border-radius:4px;letter-spacing:1px;}
+.acct-header-text{}
+.acct-se-horizon{font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#57606a;margin-bottom:4px;}
+.acct-name-large{font-size:22px;font-weight:800;color:#1f2328;line-height:1.2;margin-bottom:4px;}
+.acct-date-line{font-size:11px;color:#57606a;}
+
+/* ── BANNER (new accounts only) ── */
+.new-acct-banner{background:#1a4a1a;border-left:5px solid #42be65;padding:10px 24px;display:flex;justify-content:space-between;align-items:center;}
+.new-acct-banner-text{font-size:11px;font-weight:700;color:#6ee08a;letter-spacing:0.5px;text-transform:uppercase;}
+.new-acct-banner-sub{font-size:11px;color:rgba(110,224,138,0.7);}
+
+/* ── META ROWS ── */
+.dashed-div{border:none;border-top:1px dashed #d0d7de;margin:0;}
+.meta-rows{padding:14px 24px;background:#fff;border-bottom:1px solid #e5e7eb;}
+.meta-row{display:flex;gap:16px;padding:5px 0;align-items:baseline;}
+.meta-label{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#57606a;min-width:72px;}
+.meta-value{font-size:13px;color:#1f2328;}
+.meta-value-italic{font-size:13px;color:#424a53;font-style:italic;line-height:1.6;}
+
+/* ── LINKEDIN ROW ── */
+.linkedin-row{display:flex;align-items:flex-start;gap:12px;padding:12px 24px;background:#eff6ff;border-bottom:1px solid #dbe8f8;}
+.li-icon{flex-shrink:0;margin-top:2px;}
+.li-text{font-size:12.5px;color:#1e40af;line-height:1.5;}
+
+/* ── DARK GRID ── */
+.dark-grid{display:grid;grid-template-columns:1fr 1fr 1fr;background:#1a1a2e;}
+.grid-col-left,.grid-col-mid,.grid-col-right{padding:18px 16px;border-right:1px solid rgba(255,255,255,0.06);}
+.grid-col-right{border-right:none;}
+.grid-label{display:flex;align-items:center;gap:6px;margin-bottom:10px;}
+.grid-chevron{color:#a8c8ff;font-size:14px;font-weight:800;}
+.grid-label-text{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#a8c8ff;}
+.dark-grid ul{list-style:none;padding:0;}
+.dark-grid ul li{font-size:12px;color:rgba(255,255,255,0.82);padding:5px 0 5px 12px;border-bottom:1px solid rgba(255,255,255,0.06);position:relative;line-height:1.5;}
+.dark-grid ul li::before{content:'—';position:absolute;left:0;color:#a8c8ff;font-weight:700;}
+.dark-grid ul li:last-child{border-bottom:none;}
+
+/* ── CONTACT ENTRIES ── */
+.contact-entry{background:rgba(255,255,255,0.05);border:1px solid rgba(168,200,255,0.15);border-radius:4px;padding:10px 12px;margin-bottom:8px;}
+.contact-entry:last-child{margin-bottom:0;}
+.contact-name{font-size:12.5px;font-weight:700;color:#a8c8ff;margin-bottom:2px;}
+.contact-role{font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:3px;}
+.contact-hook{font-size:11px;color:#6ee08a;font-style:italic;}
+
+/* ── IBM PLAY + SNAV ROW ── */
+.play-li-row{grid-column:1/4;display:grid;grid-template-columns:1fr 1fr;}
+.ibm-play-bar-full{background:#0f62fe;padding:16px 20px;}
+.play-bar-label{display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+.play-bar-label-text{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#a8c8ff;}
+.play-main-text{font-size:15px;font-weight:800;color:#fff;margin-bottom:4px;}
+.play-main-text span{color:#a8c8ff;}
+.play-supporting-text{font-size:11px;color:rgba(255,255,255,0.7);margin-bottom:8px;}
+.play-why-text{font-size:12px;color:rgba(255,255,255,0.85);line-height:1.6;}
+.snav-panel{background:#0a50cc;padding:16px 18px;}
+.snav-label{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#fff;margin-bottom:10px;}
+.snav-btn{display:inline-block;background:#fff;color:#0a50cc;font-size:11px;font-weight:800;padding:7px 16px;border-radius:3px;text-decoration:none;margin-bottom:8px;}
+.snav-keywords{font-size:11px;color:rgba(255,255,255,0.7);line-height:1.6;}
+
+/* ── LOWER SECTION ── */
+.lower-section{padding:16px 24px;background:#fff;border-bottom:1px solid #e5e7eb;}
+.lower-row{display:flex;gap:14px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f0f2f5;}
+.lower-row:last-child{border-bottom:none;}
+.action-btn{flex-shrink:0;font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#fff;background:#0f62fe;border-radius:3px;padding:4px 10px;margin-top:2px;}
+.action-btn.grey{background:#393939;}
+.action-text{font-size:12.5px;color:#1f2328;line-height:1.6;}
+.talk-track-text{font-size:12.5px;color:#424a53;line-height:1.6;font-style:italic;}
+
+/* ── MESSAGE CADENCE ── */
+.message-cadence{padding:16px 24px;background:#f8f9ff;border-bottom:1px solid #e5e7eb;}
+.cadence-title{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#57606a;margin-bottom:12px;}
+.cadence-row{display:flex;gap:14px;padding:8px 0;border-bottom:1px solid #eef0f4;align-items:flex-start;}
+.cadence-row:last-child{border-bottom:none;}
+.cadence-week{flex-shrink:0;font-size:10.5px;font-weight:700;color:#0f62fe;min-width:130px;}
+.cadence-action{font-size:12px;color:#424a53;line-height:1.5;flex:1;}
+.sample-msg{background:#f0f4ff;border-left:3px solid #0f62fe;padding:8px 12px;margin-top:6px;font-size:11.5px;color:#1e3a8a;line-height:1.6;border-radius:0 4px 4px 0;}
+.sample-msg-label{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#0f62fe;margin-bottom:4px;}
+
+/* ── SOURCES FOOTER ── */
+.sources-footer{padding:12px 24px;background:#f8f8f8;border-top:1px solid #e5e7eb;}
+.sources-footer-label{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#57606a;margin-bottom:6px;}
+.src-link{font-size:11.5px;color:#0f62fe;}
+.src-sep{color:#8b949e;margin:0 4px;}
+
+/* ── PAGE FOOTER ── */
+.page-footer{background:#161616;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;}
+.footer-brand{font-size:11px;font-weight:600;color:#a8a8a8;}
+.footer-brand span{color:#a8c8ff;}
+.footer-made{font-size:10px;color:#525252;}
+
+/* ── COVER PAGE ── */
+.cover-header-row{display:flex;width:100%;}
+.cover-left-box{background:#2c3e50;min-width:160px;width:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 12px;gap:6px;}
+.cover-ibm-label{color:#fff;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-top:4px;}
+.cover-date-txt{color:#fff;font-size:13px;font-weight:700;}
+.cover-right-box{flex:1;background:#fff;display:flex;flex-direction:column;justify-content:center;padding:20px 28px;border-bottom:1px solid #e5e7eb;}
+.cover-eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#57606a;margin-bottom:6px;}
+.cover-main-title{font-size:28px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#1f2328;line-height:1.1;}
+.cover-subtitle{font-size:11px;font-weight:500;color:#57606a;letter-spacing:1px;margin-top:4px;text-transform:uppercase;}
+.cover-hero{width:100%;height:160px;background:linear-gradient(135deg,#0a0f2e 0%,#0f2060 40%,#0a3080 70%,#0f1840 100%);display:flex;align-items:center;justify-content:center;}
+.cover-hero-text{color:rgba(255,255,255,0.15);font-size:48px;font-weight:900;letter-spacing:8px;text-transform:uppercase;}
+.cover-body{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid #0f1c3a;}
+.cover-col-left{background:#1a1a2e;padding:24px 22px;}
+.cover-col-right{background:#fff;padding:24px 22px;}
+.plays-title{font-size:11px;font-weight:800;color:#a8c8ff;margin-bottom:14px;letter-spacing:1px;text-transform:uppercase;}
+.play-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.07);}
+.play-row:last-child{border-bottom:none;}
+.play-num-badge{min-width:46px;font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#1a1a2e;background:#a8c8ff;border-radius:2px;padding:3px 6px;text-align:center;margin-top:2px;}
+.play-name{font-size:12px;font-weight:700;color:#fff;margin-bottom:2px;}
+.play-desc{font-size:10.5px;color:rgba(255,255,255,0.55);line-height:1.5;}
+.qp-section-label{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#57606a;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid #1a1a2e;}
+.qp-table{width:100%;border-collapse:collapse;}
+.qp-table th{font-size:8.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#57606a;padding:7px 8px;text-align:left;border-bottom:2px solid #d0d7de;background:#f0f4ff;}
+.qp-table td{padding:6px 8px;font-size:10px;color:#424a53;border-bottom:1px solid #f0f2f5;vertical-align:top;line-height:1.4;}
+.qp-acct{font-weight:700;color:#0f62fe;}
+.qp-new{color:#198038;font-weight:600;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     COVER PAGE
+     Bob updates: date, territory name, account count,
+     Quick Plays table (one row per account), IBM plays summary
+     ═══════════════════════════════════════════════════════ -->
+<div class="page" id="top">
+
+  <!-- Scrollable nav — Bob generates with all account links -->
+  <div style="background:#161616;overflow-x:auto;border-bottom:3px solid #0f62fe;display:flex;scrollbar-width:thin;scrollbar-color:#4c4c4c #262626;">
+    <a href="#top" style="flex-shrink:0;padding:11px 18px;font-size:11.5px;font-weight:700;color:#a8c8ff;white-space:nowrap;text-decoration:none;border-right:1px solid #2e2e2e;background:rgba(255,255,255,0.08);">Cover</a>
+    <!-- Bob adds all account links here — white for existing, green for new -->
+    <a href="#account1" style="flex-shrink:0;padding:11px 18px;font-size:11.5px;font-weight:500;color:#a8a8a8;white-space:nowrap;text-decoration:none;border-right:1px solid #2e2e2e;">[Account 1]</a>
+    <a href="#account2" style="flex-shrink:0;padding:11px 18px;font-size:11.5px;font-weight:500;color:#6ee08a;white-space:nowrap;text-decoration:none;border-right:1px solid #2e2e2e;">● [New Account]</a>
+  </div>
+
+  <div class="top-bar"></div>
+
+  <!-- Cover header -->
+  <div class="cover-header-row">
+    <div class="cover-left-box">
+      <div class="cover-ibm-label">IBM</div>
+      <!-- UPDATE: day of week -->
+      <div style="color:rgba(255,255,255,0.65);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;">[DAY]</div>
+      <!-- Bob updates date -->
+      <div class="cover-date-txt">[Month DD, YYYY]</div>
+    </div>
+    <div class="cover-right-box">
+      <div class="cover-eyebrow">SE Horizon · Intel Brief</div>
+      <!-- UPDATE: Replace territory -->
+      <div class="cover-main-title">SE HORIZON</div>
+      <!-- Bob updates account count and issue number -->
+      <div class="cover-subtitle">Signal. Story. Move. · Edition [N] · [N] Accounts</div>
+    </div>
+  </div>
+
+  <div class="cover-hero">
+    <div class="cover-hero-text">SIGNAL. STORY. MOVE.</div>
+  </div>
+
+  <div class="cover-body">
+    <!-- LEFT: IBM Sales Plays — Bob writes 4 plays from ACCOUNTS.md -->
+    <div class="cover-col-left">
+      <div class="plays-title">Top IBM Sales Plays This Cycle</div>
+      <div class="play-row">
+        <div class="play-num-badge">Play 01</div>
+        <div>
+          <div class="play-name">[IBM Play 1 — e.g. IBM Planning Analytics + FP&A AI]</div>
+          <div class="play-desc">[Why this play dominates your territory this cycle — Bob writes from ACCOUNTS.md patterns]</div>
+        </div>
+      </div>
+      <div class="play-row">
+        <div class="play-num-badge">Play 02</div>
+        <div>
+          <div class="play-name">[IBM Play 2]</div>
+          <div class="play-desc">[Why this play is relevant]</div>
+        </div>
+      </div>
+      <div class="play-row">
+        <div class="play-num-badge">Play 03</div>
+        <div>
+          <div class="play-name">[IBM Play 3]</div>
+          <div class="play-desc">[Why this play is relevant]</div>
+        </div>
+      </div>
+      <div class="play-row">
+        <div class="play-num-badge">Play 04</div>
+        <div>
+          <div class="play-name">[IBM Play 4]</div>
+          <div class="play-desc">[Why this play is relevant]</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Quick Plays table — Bob generates one row per account -->
+    <div class="cover-col-right">
+      <div class="qp-section-label">Quick Plays · All Accounts · ✦ = New Account</div>
+      <table class="qp-table">
+        <thead>
+          <tr>
+            <th>Account</th>
+            <th>Why Now</th>
+            <th>IBM Play</th>
+            <th>Pri.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Bob generates one row per account from ACCOUNTS.md + Tavily research -->
+          <tr>
+            <td><a class="qp-acct" href="#account1">[Account 1]</a></td>
+            <td>[One-line signal from Tavily]</td>
+            <td>[Primary IBM Play]</td>
+            <td><span style="color:#198038;font-weight:700;">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><a class="qp-acct qp-new" href="#account2">✦ [New Account]</a></td>
+            <td>[Annual deep-dive signal]</td>
+            <td>[Primary IBM Play]</td>
+            <td><span style="color:#8a3800;font-weight:700;">MED</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <div class="footer-brand">SE <span>Horizon</span> · [Territory] · Account Intelligence · [Month DD, YYYY] · ✦ = New Account</div>
+    <div class="footer-made">Made with IBM Bob</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SAMPLE ACCOUNT PAGE
+     Bob generates one page like this per account.
+     New accounts (Annual Deep Dive) get the green banner.
+     Existing accounts skip the banner.
+     ═══════════════════════════════════════════════════════ -->
+<div class="page" id="account1">
+
+  <!-- Scrollable nav — active account highlighted green/white -->
+  <div style="background:#161616;overflow-x:auto;border-bottom:3px solid #0f62fe;display:flex;scrollbar-width:thin;scrollbar-color:#4c4c4c #262626;">
+    <a href="#top" style="flex-shrink:0;padding:11px 18px;font-size:11.5px;font-weight:700;color:#a8c8ff;white-space:nowrap;text-decoration:none;border-right:1px solid #2e2e2e;">↑ Cover</a>
+    <!-- Bob generates all account links, active one gets background:#1a7a3a;color:#fff -->
+    <a href="#account1" style="flex-shrink:0;padding:11px 18px;font-size:11.5px;font-weight:700;background:#1a7a3a;color:#fff;white-space:nowrap;text-decoration:none;">[Active Account]</a>
+  </div>
+
+  <div class="top-bar"></div>
+
+  <!-- Banner — only on new accounts (Annual Deep Dive) — remove for existing accounts -->
+  <div class="new-acct-banner">
+    <span class="new-acct-banner-text">✦ New Account — Annual Deep Dive</span>
+    <!-- Bob fills in: stock exchange or Private · Industry · City, State -->
+    <span class="new-acct-banner-sub">[NYSE: XYZ or Private] · [Industry] · [City, State]</span>
+  </div>
+
+  <!-- Account header -->
+  <div class="acct-header-row">
+    <div class="acct-logo-cell">
+      <!-- Bob sets src from assets/logos/[logo-file] -->
+      <!-- If no logo: <div class="logo-svg-placeholder">[INIT]</div> -->
+      <img src="../../assets/logos/[logo-file.png]" class="acct-logo-img" alt="[Account Name]">
+    </div>
+    <div class="acct-header-text">
+      <div class="acct-se-horizon">SE HORIZON · [MONTH DD, YYYY]</div>
+      <!-- Bob fills from ACCOUNTS.md -->
+      <div class="acct-name-large">[Full Account Name]</div>
+      <div class="acct-date-line">[Last 14 Days or Annual Deep Dive] · [Ticker] · [Industry] · [City, State]</div>
+    </div>
+  </div>
+
+  <!-- Mission — Bob writes from Tavily research -->
+  <div class="mission-row" style="display:flex;align-items:flex-start;gap:12px;padding:12px 24px;background:#f0fff4;border-bottom:1px solid #d1fae5;">
+    <span style="flex-shrink:0;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;background:#10b981;color:#fff;padding:3px 8px;border-radius:3px;margin-top:2px;">Mission</span>
+    <span style="font-size:13px;color:#065f46;font-style:italic;line-height:1.6;">[Company mission statement — Bob writes from Tavily research or company website]</span>
+  </div>
+
+  <hr class="dashed-div">
+
+  <!-- Meta rows -->
+  <div class="meta-rows">
+    <div class="meta-row">
+      <span class="meta-label">Priority</span>
+      <!-- Bob sets HIGH/MED based on signal strength and IBM play fit -->
+      <span class="meta-value"><strong>HIGH</strong> &nbsp;·&nbsp; Signal: [Key signal in one phrase]</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-label">Thesis</span>
+      <!-- Bob writes 2–3 sentence seller thesis from Tavily research -->
+      <span class="meta-value-italic">[Bob writes the seller thesis here — why IBM is relevant at this company right now, what the trigger is, and what the IBM angle is. 2–3 sentences.]</span>
+    </div>
+  </div>
+
+  <!-- LinkedIn suggested search -->
+  <div class="linkedin-row">
+    <div class="li-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0a66c2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+    <!-- Bob fills from ACCOUNTS.md personas -->
+    <div class="li-text"><strong>Suggested Search:</strong> "[Account Name]" + [Persona 1], [Persona 2], [Persona 3], [Persona 4], [Persona 5]</div>
+  </div>
+
+  <hr class="dashed-div">
+
+  <!-- Dark grid — 3 columns + full-width IBM Play/SNav row -->
+  <div class="dark-grid">
+
+    <!-- Why Now — Bob writes from Tavily research -->
+    <div class="grid-col-left">
+      <div class="grid-label"><span class="grid-chevron">&raquo;</span><span class="grid-label-text">Why Now?</span></div>
+      <ul>
+        <li>[Signal 1 from Tavily — specific, dated, sourced]</li>
+        <li>[Signal 2]</li>
+        <li>[Signal 3]</li>
+        <li>[Signal 4]</li>
+        <li>[Signal 5]</li>
+      </ul>
+    </div>
+
+    <!-- Pain Point — Bob writes from industry knowledge + Tavily -->
+    <div class="grid-col-mid">
+      <div class="grid-label"><span class="grid-chevron">&raquo;</span><span class="grid-label-text">Pain Point</span></div>
+      <ul>
+        <li>[Enterprise data/AI/tech pain specific to this company]</li>
+        <li>[Pain 2 — mapped to IBM play]</li>
+        <li>[Pain 3]</li>
+        <li>[Pain 4]</li>
+        <li>[Pain 5]</li>
+      </ul>
+    </div>
+
+    <!-- Key Personas — Bob pulls from ACCOUNTS.md personas field -->
+    <div class="grid-col-right">
+      <div class="grid-label"><span class="grid-chevron">&raquo;</span><span class="grid-label-text">Key Personas</span></div>
+      <!-- Bob generates 3 contact entries from ACCOUNTS.md personas -->
+      <div class="contact-entry">
+        <div class="contact-name">[Persona 1 — e.g. CFO / VP Finance]</div>
+        <div class="contact-role">[Their pain or mandate]</div>
+        <div class="contact-hook">[IBM hook — specific product/value]</div>
+      </div>
+      <div class="contact-entry">
+        <div class="contact-name">[Persona 2]</div>
+        <div class="contact-role">[Their pain or mandate]</div>
+        <div class="contact-hook">[IBM hook]</div>
+      </div>
+      <div class="contact-entry">
+        <div class="contact-name">[Persona 3]</div>
+        <div class="contact-role">[Their pain or mandate]</div>
+        <div class="contact-hook">[IBM hook]</div>
+      </div>
+    </div>
+
+    <!-- IBM Play + SNav — spans full width below the 3 columns -->
+    <div class="play-li-row">
+      <!-- IBM Play — Bob writes from ACCOUNTS.md play field -->
+      <div class="ibm-play-bar-full" style="background:#0f62fe;padding:16px 20px;">
+        <div class="play-bar-label"><span class="grid-chevron">&raquo;</span><span class="play-bar-label-text" style="color:#a8c8ff;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;">IBM Sales Play</span></div>
+        <!-- Bob fills from ACCOUNTS.md primary play -->
+        <div class="play-main-text">[Primary IBM Play from ACCOUNTS.md]</div>
+        <!-- Bob fills from ACCOUNTS.md supporting plays -->
+        <div class="play-supporting-text"><strong>Supporting:</strong> [Supporting plays from ACCOUNTS.md]</div>
+        <!-- Bob writes rationale from Tavily research + IBM knowledge -->
+        <div class="play-why-text">[Bob writes why this play wins at this specific account — 3–4 sentences connecting the company's current situation to IBM's value proposition. Specific to this account, not generic.]</div>
+      </div>
+
+      <!-- SNav panel — Bob builds URL from ACCOUNTS.md LinkedIn ID + territory region -->
+      <div class="snav-panel">
+        <div class="snav-label">LinkedIn Sales Navigator</div>
+        <!--
+          Bob builds this URL using:
+          - id: [LinkedIn Numeric ID from ACCOUNTS.md]
+          - Region: [Territory LinkedIn region ID from BOB_INSTRUCTIONS.md]
+          - Seniority: Director (10), VP (9), CXO (8)
+          - Title keywords: from ACCOUNTS.md personas
+        -->
+        <a href="https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_COMPANY%2Cvalues%3AList((id%3A[LINKEDIN_ID]%2CselectionType%3AINCLUDED)))%2C(type%3AREGION%2Cvalues%3AList((id%3A[REGION_ID]%2CselectionType%3AINCLUDED%2Ctext%3A[REGION_NAME])))%2C(type%3ASENIORITY_LEVEL%2Cvalues%3AList((id%3A10%2CselectionType%3AINCLUDED%2Ctext%3ADirector)%2C(id%3A9%2CselectionType%3AINCLUDED%2Ctext%3AVP)%2C(id%3A8%2CselectionType%3AINCLUDED%2Ctext%3ACXO)))))"
+           target="_blank" rel="noopener" class="snav-btn">Open Sales Navigator</a>
+        <!-- Bob fills from ACCOUNTS.md personas -->
+        <div class="snav-keywords">Search: "[Account Name]" + [Persona 1], [Persona 2], [Persona 3]</div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="dashed-div">
+
+  <!-- Seller Move + Talk Track — Bob writes from Tavily research + IBM plays -->
+  <div class="lower-section">
+    <div class="lower-row">
+      <span class="action-btn">Seller Move</span>
+      <!-- Bob writes the specific seller action — what to say, what to reference, how to open -->
+      <span class="action-text">[Bob writes the specific seller move — what signal to reference, how to open the conversation, what IBM angle to lead with. Specific to this account and this cycle's news.]</span>
+    </div>
+    <div class="lower-row">
+      <span class="action-btn grey">Talk Track</span>
+      <!-- Bob writes a ready-to-deliver 3–4 sentence pitch -->
+      <span class="talk-track-text">"[Bob writes a ready-to-deliver 3–4 sentence talk track anchored to the account's specific current situation. Should be conversational, specific to this company, and connect their business problem to IBM's value. Written in quotes so the seller can read it directly.]"</span>
+    </div>
+  </div>
+
+  <!-- 3-Week Message Cadence — Bob writes from Tavily research + ACCOUNTS.md -->
+  <div class="message-cadence">
+    <div class="cadence-title">3-Week Message Cadence</div>
+    <div class="cadence-row">
+      <div class="cadence-week">Week 1 — Email</div>
+      <div class="cadence-action">
+        <!-- Bob writes subject line and sample email -->
+        <strong>Subject:</strong> [Email subject line referencing the account's specific trigger]
+        <div class="sample-msg">
+          <div class="sample-msg-label">Sample</div>
+          [Bob writes a 2–3 sentence personalized opening email. Names the specific business trigger, connects to IBM value, asks for 20 minutes. Written to a specific persona from ACCOUNTS.md.]
+        </div>
+      </div>
+    </div>
+    <div class="cadence-row">
+      <div class="cadence-week">Week 2 — LinkedIn</div>
+      <!-- Bob writes LinkedIn connect message -->
+      <div class="cadence-action">[Bob writes the Week 2 LinkedIn connect action — which persona to target, what to reference, what IBM angle to use in the connection note]</div>
+    </div>
+    <div class="cadence-row">
+      <div class="cadence-week">Week 3 — Phone</div>
+      <!-- Bob writes phone follow-up guidance -->
+      <div class="cadence-action">[Bob writes the Week 3 phone follow-up — which persona to call, what to reference from their research, how to tie it back to the IBM play]</div>
+    </div>
+  </div>
+
+  <!-- Sources — Bob attributes all signals to named sources from Tavily results -->
+  <div class="sources-footer">
+    <div class="sources-footer-label">Sources</div>
+    <div class="sources-footer-links">
+      <!-- Bob fills from Tavily search results — named publications only -->
+      <a href="[SOURCE_URL]" class="src-link" target="_blank" rel="noopener">[Publication Name — Article Title]</a>
+      <span class="src-sep">·</span>
+      <a href="[SOURCE_URL_2]" class="src-link" target="_blank" rel="noopener">[Source 2]</a>
+      <span class="src-sep">·</span>
+      <!-- Always end with LinkedIn company page -->
+      <a href="https://www.linkedin.com/company/[COMPANY-SLUG]/" class="src-link" target="_blank" rel="noopener">[Account Name] — LinkedIn Company Page</a>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <!-- Bob fills account name and date -->
+    <div class="footer-brand">SE <span>Horizon</span> · [Account Name] · [Month DD, YYYY] · ✦ New Account</div>
+    <div class="footer-made">Made with IBM Bob</div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     Bob adds all remaining account pages here, one per
+     account in ACCOUNTS.md, following the structure above.
+     ═══════════════════════════════════════════════════════ -->
+
+</body>
+</html>

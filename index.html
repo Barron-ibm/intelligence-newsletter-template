@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SE Horizon — [TERRITORY NAME]</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;background:#161616;color:#f4f4f4;min-height:100vh;}
+.topbar{background:#000;border-bottom:3px solid #0f62fe;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:52px;}
+.topbar-brand{display:flex;align-items:center;gap:14px;}
+.topbar-ibm{font-size:22px;font-weight:900;color:#fff;}
+.topbar-divider{width:1px;height:20px;background:#393939;}
+.topbar-title{font-size:13px;font-weight:600;color:#a8c8ff;}
+.topbar-team{font-size:11px;color:#6f6f6f;letter-spacing:0.08em;text-transform:uppercase;}
+.hero{background:linear-gradient(135deg,#0f1a2e 0%,#161616 60%);border-bottom:1px solid #262626;padding:52px 32px 40px;max-width:860px;margin:0 auto;}
+.hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0f62fe;margin-bottom:12px;}
+.hero h1{font-size:36px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:12px;}
+.hero h1 span{color:#a8c8ff;}
+.hero-sub{font-size:15px;color:#8d8d8d;line-height:1.6;max-width:560px;}
+.main{max-width:860px;margin:0 auto;padding:40px 32px 80px;}
+.section-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#6f6f6f;border-bottom:1px solid #262626;padding-bottom:8px;margin-bottom:20px;}
+.issue-list{display:flex;flex-direction:column;gap:12px;}
+.issue-card{background:#1c1c1c;border:1px solid #262626;border-left:4px solid #0f62fe;border-radius:4px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.issue-card.latest{border-left-color:#42be65;}
+.issue-meta{flex:1;}
+.issue-date{font-size:12px;font-weight:700;letter-spacing:0.06em;color:#6f6f6f;text-transform:uppercase;margin-bottom:4px;}
+.issue-title{font-size:16px;font-weight:700;color:#f4f4f4;margin-bottom:4px;}
+.issue-desc{font-size:13px;color:#8d8d8d;}
+.badge-latest{font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:#42be65;color:#000;padding:3px 9px;border-radius:20px;white-space:nowrap;}
+.issue-links{display:flex;gap:8px;flex-shrink:0;}
+.issue-btn{font-size:12px;font-weight:600;padding:7px 16px;border-radius:3px;text-decoration:none;white-space:nowrap;}
+.btn-primary{background:#0f62fe;color:#fff;}
+.btn-secondary{background:#262626;color:#c6c6c6;border:1px solid #393939;}
+.placeholder-card{background:#1c1c1c;border:1px dashed #393939;border-radius:4px;padding:28px 24px;text-align:center;color:#6f6f6f;font-size:13px;}
+.placeholder-card strong{display:block;color:#8d8d8d;margin-bottom:4px;font-size:14px;}
+footer{border-top:1px solid #262626;padding:20px 32px;text-align:center;font-size:11px;color:#525252;max-width:860px;margin:0 auto;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <span class="topbar-ibm">IBM</span>
+    <div class="topbar-divider"></div>
+    <!-- UPDATE: Replace with your territory name -->
+    <span class="topbar-title">SE Horizon</span>
+  </div>
+  <!-- UPDATE: Replace with your team name -->
+  <span class="topbar-team">[Territory] SE Team · Internal</span>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Biweekly Intelligence Brief</div>
+  <!-- UPDATE: Replace territory name -->
+  <h1>SE Horizon<br><span>[Territory Name]</span></h1>
+  <!-- UPDATE: Replace territory description -->
+  <p class="hero-sub">Account intelligence, market signals, IBM sales plays, and seller moves — updated every two weeks for the IBM [Territory] SE team.</p>
+</div>
+
+<div class="main">
+  <div class="section-label">All Issues</div>
+  <div class="issue-list">
+
+    <!-- Bob adds new issue cards here automatically each cycle -->
+    <!-- Template for reference — Bob will replace this with real issues:
+
+    <div class="issue-card latest">
+      <div class="issue-meta">
+        <div class="issue-date">MONTH DD, YYYY &nbsp;·&nbsp; Issue #N</div>
+        <div class="issue-title">ONE LINE SUMMARY <span class="badge-latest">Latest</span></div>
+        <div class="issue-desc">Brief description of what is new this cycle.</div>
+      </div>
+      <div class="issue-links">
+        <a class="issue-btn btn-secondary" href="newsletters/YYYY-MM-DD/phase1.html">Weekly Pulse</a>
+        <a class="issue-btn btn-primary" href="newsletters/YYYY-MM-DD/phase2.html">Intel Brief</a>
+      </div>
+    </div>
+
+    -->
+
+    <div class="placeholder-card">
+      <strong>First Edition — Coming Soon</strong>
+      Say "Generate the next SE Horizon newsletter" in IBM Bob to publish your first edition.
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <!-- UPDATE: Replace territory name -->
+  SE Horizon · IBM [Territory] SE Team · Internal Use Only · Generated with IBM Bob
+</footer>
+
+</body>
+</html>

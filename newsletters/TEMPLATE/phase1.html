@@ -1,0 +1,277 @@
+<!-- ============================================================
+     SE HORIZON — PHASE 1 TEMPLATE (WEEKLY PULSE)
+     
+     This is a blank template. Bob will populate it with your
+     account data from ACCOUNTS.md when you run generation.
+     
+     DO NOT edit account content here manually — edit ACCOUNTS.md
+     and let Bob regenerate. You CAN edit the CSS/design.
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- UPDATE: Replace territory name -->
+<title>SE Horizon: Weekly Pulse — [TERRITORY NAME]</title>
+<style>
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.6;background:#f4f4f4;color:#161616;padding:0;}
+a{color:#0f62fe;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ── PAGE SHELL ── */
+.page{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.12);}
+
+/* ── MASTHEAD ── */
+.masthead{background:#0f62fe;background-image:linear-gradient(135deg,#0f62fe 0%,#0043ce 100%);padding:32px 40px 28px;}
+.masthead-content{display:flex;justify-content:space-between;align-items:flex-start;}
+.m-eyebrow{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#a6c8ff;margin-bottom:10px;}
+.m-title{font-size:34px;font-weight:300;color:#fff;line-height:1.1;letter-spacing:-0.5px;}
+.m-title strong{font-weight:700;}
+.m-subtitle{font-size:13px;color:#d0e2ff;margin-top:8px;}
+
+/* ── ACCOUNT NAV ── */
+.account-nav-wrap{background:#161616;}
+.account-nav-inner{display:flex;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#4c4c4c #262626;border-bottom:3px solid #0f62fe;}
+.nav-item{flex-shrink:0;padding:13px 22px;font-size:12.5px;font-weight:500;color:#a8a8a8;border-right:1px solid #2e2e2e;cursor:pointer;white-space:nowrap;user-select:none;}
+.nav-item:hover{background:#262626;color:#f4f4f4;}
+.nav-item.active{background:#0f62fe;color:#fff;}
+.nav-item.is-new{color:#6ee08a;}
+
+/* ── LOGO AREA ── */
+.acct-logo-wrap{padding:16px 40px 8px;background:#fff;display:flex;align-items:center;gap:14px;border-bottom:1px solid #f0f0f0;}
+.acct-logo-img{max-width:90px;max-height:56px;object-fit:contain;mix-blend-mode:multiply;}
+
+/* ── PILLS ── */
+.pills-section{padding:18px 40px 16px;background:#fff;border-bottom:1px solid #e0e0e0;}
+.pills-row{display:flex;gap:12px;margin-bottom:10px;}
+.pills-row:last-child{margin-bottom:0;}
+.pill{border:1.5px solid #0f62fe;border-radius:50px;padding:9px 22px;font-size:13px;display:flex;align-items:center;gap:8px;flex:1;background:#f4f4f4;}
+.pill-label{font-weight:700;color:#161616;white-space:nowrap;}
+.pill-value{color:#393939;}
+.badge-h{color:#fff;background:#198038;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;display:inline-block;}
+.badge-m{color:#fff;background:#8a3800;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;display:inline-block;}
+.badge-new{color:#161616;background:#6ee08a;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;margin-left:6px;display:inline-block;}
+
+/* ── MISSION BOX ── */
+.mission-box{margin:18px 40px 0;background:#edfaed;border:2px solid #42be65;border-radius:4px;padding:14px 18px;display:none;}
+.mission-box.visible{display:block;}
+.mission-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#198038;margin-bottom:4px;}
+.mission-text{font-size:13px;color:#161616;font-style:italic;}
+
+/* ── CONTENT SECTIONS ── */
+.content-section{padding:20px 40px;border-bottom:1px solid #e0e0e0;}
+.section-hdr{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#525252;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.section-hdr::before{content:'';display:block;width:20px;height:2px;background:#0f62fe;}
+.summary-text{font-size:14px;color:#161616;line-height:1.7;}
+
+/* ── SIGNALS GRID ── */
+.signals-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:20px 40px;border-bottom:1px solid #e0e0e0;}
+.signal-col{}
+.signal-col-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#525252;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #0f62fe;}
+.signal-col ul{list-style:none;padding:0;}
+.signal-col ul li{font-size:12.5px;color:#393939;padding:5px 0 5px 14px;border-bottom:1px solid #f0f0f0;position:relative;line-height:1.5;}
+.signal-col ul li::before{content:'—';position:absolute;left:0;color:#0f62fe;font-weight:700;}
+.signal-col ul li:last-child{border-bottom:none;}
+
+/* ── PERSONAS ── */
+.personas-section{padding:20px 40px;border-bottom:1px solid #e0e0e0;}
+.persona-tag{display:inline-flex;align-items:center;gap:8px;background:#f4f4f4;border:1px solid #e0e0e0;border-radius:4px;padding:6px 12px;margin:4px 4px 4px 0;font-size:12px;font-weight:500;color:#161616;}
+.snav-btn{display:inline-block;font-size:10px;font-weight:600;color:#0a66c2;background:#e8f2ff;border:1px solid #b8d4f5;border-radius:3px;padding:2px 7px;text-decoration:none;}
+.snav-keywords{font-size:11px;color:#525252;margin-top:8px;padding:6px 8px;background:#e8f1ff;border-radius:3px;}
+
+/* ── SOURCES ── */
+.sources-section{padding:14px 40px;background:#f8f8f8;border-top:1px solid #e0e0e0;}
+.source-link{font-size:11.5px;color:#0f62fe;margin-right:8px;}
+.source-sep{color:#8d8d8d;margin-right:8px;}
+
+/* ── FOOTER ── */
+.page-footer{background:#161616;padding:14px 40px;display:flex;justify-content:space-between;align-items:center;}
+.footer-brand{font-size:11px;font-weight:600;color:#a8a8a8;}
+.footer-brand span{color:#a8c8ff;}
+.footer-made{font-size:10px;color:#525252;}
+
+/* ── TRACKER TABLE ── */
+.tracker-section{padding:24px 40px;border-bottom:1px solid #e0e0e0;}
+.tracker-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.tracker-table th{background:#161616;color:#a8c8ff;padding:10px 12px;text-align:left;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.tracker-table td{padding:9px 12px;border-bottom:1px solid #e8e8e8;vertical-align:top;color:#393939;line-height:1.5;}
+.tracker-table tr:hover td{background:#f8f8ff;}
+.tracker-acct{font-weight:700;color:#0f62fe;}
+.tracker-new{color:#198038;font-weight:600;}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NOTE TO BOB: Generate account nav items from ACCOUNTS.md.
+     Existing accounts = white/grey. New accounts = green + "●" prefix.
+     Active account gets class "active" (background:#0f62fe).
+     ============================================================ -->
+
+<div class="page">
+
+  <!-- MASTHEAD — Bob updates date and account count -->
+  <div class="masthead">
+    <div class="masthead-content">
+      <div>
+        <div class="m-eyebrow">IBM · [TERRITORY NAME] · SE Team</div>
+        <div class="m-title">SE <strong>Horizon</strong></div>
+        <div class="m-subtitle">Weekly Pulse · [MONTH DD, YYYY] · [N] Accounts</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT NAV — Bob generates from ACCOUNTS.md -->
+  <div class="account-nav-wrap">
+    <div class="account-nav-inner" id="accountNav">
+      <!-- EXAMPLE NAV ITEMS — Bob will replace with real accounts:
+      <div class="nav-item active" data-account="acct1">Account One</div>
+      <div class="nav-item" data-account="acct2">Account Two</div>
+      <div class="nav-item is-new" data-account="acct3">● New Account</div>
+      -->
+      <div class="nav-item active" data-account="placeholder">Your First Account</div>
+    </div>
+  </div>
+
+  <!-- LOGO AREA — Bob populates from ACCOUNTS.md logo field -->
+  <div class="acct-logo-wrap" id="logoWrap">
+    <div id="acctLogoContainer">
+      <!-- Bob sets src from assets/logos/[logo-file] per account -->
+      <div style="font-size:12px;color:#525252;padding:4px 0;">[Account Logo]</div>
+    </div>
+    <div id="acctLogoName" class="acct-logo-name">[Account Name]</div>
+  </div>
+
+  <!-- MISSION BOX — visible only for new accounts (Annual Deep Dive) -->
+  <div class="mission-box" id="missionBox">
+    <div class="mission-label">Mission</div>
+    <div class="mission-text" id="missionText">[Account mission statement — populated for new accounts only]</div>
+  </div>
+
+  <!-- PILLS — Bob updates dynamically per account -->
+  <div class="pills-section">
+    <div class="pills-row">
+      <div class="pill">
+        <span class="pill-label">Account</span>
+        <span class="pill-value" id="pillAccount">[Account Name]</span>
+      </div>
+      <div class="pill">
+        <span class="pill-label">Coverage</span>
+        <span class="pill-value" id="pillCoverage">Last 14 Days</span>
+      </div>
+      <div class="pill">
+        <span class="pill-label">Signal</span>
+        <span class="pill-value" id="pillSignal"><span class="badge-h">HIGH</span></span>
+      </div>
+    </div>
+    <div class="pills-row">
+      <div class="pill" style="flex:2.2;">
+        <span class="pill-label">IBM Play</span>
+        <span class="pill-value" id="pillPlay">[Primary IBM Play]</span>
+      </div>
+      <div class="pill">
+        <span class="pill-label">Ticker</span>
+        <span class="pill-value" id="pillTicker">[NYSE: XYZ or Private]</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY — Bob writes from Tavily research -->
+  <div class="content-section">
+    <div class="section-hdr" id="summaryHdr">Account Pulse Summary</div>
+    <div class="summary-text" id="summaryText">
+      [Bob writes a 2–3 sentence account pulse summary here based on Tavily research. For existing accounts this covers the last 14 days. For new accounts this covers the past 12 months as an annual deep dive.]
+    </div>
+  </div>
+
+  <!-- SIGNALS GRID — Bob populates from Tavily research -->
+  <div class="signals-grid">
+    <div class="signal-col">
+      <div class="signal-col-label">Signals</div>
+      <ul id="signalsList">
+        <li>[Signal 1 from Tavily research]</li>
+        <li>[Signal 2]</li>
+        <li>[Signal 3]</li>
+      </ul>
+    </div>
+    <div class="signal-col">
+      <div class="signal-col-label">Hiring</div>
+      <ul id="hiringList">
+        <li>[Hiring signal 1]</li>
+        <li>[Hiring signal 2]</li>
+        <li>[Hiring signal 3]</li>
+      </ul>
+    </div>
+    <div class="signal-col">
+      <div class="signal-col-label">Why It Matters</div>
+      <ul id="whyList">
+        <li>[IBM angle 1]</li>
+        <li>[IBM angle 2]</li>
+        <li>[IBM angle 3]</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PERSONAS + SNAV — Bob generates from ACCOUNTS.md personas + LinkedIn ID -->
+  <div class="personas-section">
+    <div class="section-hdr">Target Personas</div>
+    <div id="personasList">
+      <!-- Bob generates persona tags with individual SNav links per persona:
+      <div class="persona-tag">CFO <a class="snav-btn" href="[SNAV_URL]" target="_blank" rel="noopener">SNav</a></div>
+      <div class="persona-tag">CIO <a class="snav-btn" href="[SNAV_URL]" target="_blank" rel="noopener">SNav</a></div>
+      -->
+      <div class="persona-tag">CFO</div>
+      <div class="persona-tag">CIO</div>
+      <div class="persona-tag">VP Finance</div>
+    </div>
+    <div class="snav-keywords" id="snavKeywords">
+      <strong>SNav Search:</strong> "[Account Name]" + CFO, CIO, VP Finance, [industry-specific titles]
+    </div>
+  </div>
+
+  <!-- SOURCES — Bob populates with named sources from Tavily results -->
+  <div class="sources-section" id="sourcesSection">
+    <a class="source-link" href="#" target="_blank" rel="noopener">[Source 1 — Publication Name]</a>
+    <span class="source-sep">·</span>
+    <a class="source-link" href="#" target="_blank" rel="noopener">[Source 2]</a>
+    <span class="source-sep">·</span>
+    <a class="source-link" href="#" target="_blank" rel="noopener">[LinkedIn Company Page]</a>
+  </div>
+
+  <!-- TRACKER TABLE — Bob generates full territory summary table on cover -->
+  <div class="tracker-section">
+    <div class="section-hdr">All Accounts — Quick Reference</div>
+    <table class="tracker-table">
+      <thead>
+        <tr>
+          <th>Account</th>
+          <th>Signal</th>
+          <th>IBM Play</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+      <tbody id="trackerBody">
+        <!-- Bob generates one row per account from ACCOUNTS.md + Tavily research -->
+        <tr>
+          <td class="tracker-acct">[Account Name]</td>
+          <td>[Key signal from Tavily]</td>
+          <td>[Primary IBM Play]</td>
+          <td><span class="badge-h">HIGH</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PAGE FOOTER — Bob updates date and territory name -->
+  <div class="page-footer">
+    <div class="footer-brand">SE <span>Horizon</span> · [Territory] · [MONTH DD, YYYY] · ● = New Account</div>
+    <div class="footer-made">Made with IBM Bob</div>
+  </div>
+
+</div>
+
+</body>
+</html>
