@@ -1,4 +1,4 @@
-name: Deploy SE Horizon to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -25,7 +25,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
