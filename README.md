@@ -277,10 +277,9 @@ One full page per account covering:
 - 3-week outreach cadence — email, LinkedIn, phone
 - Talk track — ready to deliver in a call
 
-**Brand Specialist Prospecting Tool (phase3.html + 4 brand pages)**
-Five HTML files that organize every account by IBM brand track — Data & AI,
-Automation, Storage, and Power & Hybrid Cloud. Any IBM brand specialist or overlay
-seller can open their page and instantly see:
+**Brand Specialist Prospecting Tool (phase3.html + brand pages)**
+HTML files that organize every account by IBM brand track. Any IBM brand specialist
+or overlay seller can open their page and instantly see:
 - Every account in the territory relevant to their brand
 - A verbatim opening line (ready to deliver on the first call)
 - The specific urgency trigger for that brand at that account right now
@@ -289,10 +288,15 @@ seller can open their page and instantly see:
 - Direct Sales Navigator link pre-filtered to the company
 - A "Full Intel →" link to the deep-dive in phase2
 
-Phase 3 is built automatically from the same research and ACCOUNTS.md data used
-for phase1 and phase2 — Bob generates all 5 files in the same step.
+The default setup generates 4 brand pages: Data & AI, Automation, Storage, and
+Power & Hybrid Cloud. **You can add additional brand pages** for any brand specialist
+or overlay on your team — Security, IBM Z, Sustainability/ESG, Consulting, or anything
+else. Define them in the "Custom Brand Pages" section of BOB_INSTRUCTIONS.md and Bob
+generates the extra pages automatically every edition.
 
-**File output per edition:**
+Phase 3 is built from the same research and ACCOUNTS.md data used for phase1 and phase2.
+
+**Default file output per edition:**
 ```
 newsletters/YYYY-MM-DD/
 ├── phase1.html              ← Weekly Pulse
@@ -301,7 +305,8 @@ newsletters/YYYY-MM-DD/
 ├── phase3-data-ai.html      ← Data & AI brand page
 ├── phase3-automation.html   ← Automation brand page
 ├── phase3-storage.html      ← Storage brand page
-└── phase3-power-cloud.html  ← Power & Hybrid Cloud brand page
+├── phase3-power-cloud.html  ← Power & Hybrid Cloud brand page
+└── phase3-[custom].html     ← Any additional brand pages you define
 ```
 
 ---

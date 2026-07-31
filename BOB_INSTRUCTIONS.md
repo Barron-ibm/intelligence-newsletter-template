@@ -383,13 +383,29 @@ After completing Step 4 (play selection), assign each account to brand pages:
 Every account appears on at least one brand page. An account can appear on multiple
 brand pages — once as a primary card, and again as a supporting card on another page.
 
+**Default 4 brands (included for every territory):**
+
 Data & AI plays cover Planning Analytics, watsonx, watsonx.data, Data Fabric, AI Governance.
 Automation plays cover IBM Automation, Process AI, Workflow Orchestration.
 Storage plays cover IBM Storage, FlashSystem, Data Infrastructure.
 Power & Hybrid Cloud plays cover IBM Power Systems, Red Hat OpenShift, Hybrid Cloud.
 
-**Brands NOT included:** Security (only include if a dedicated Security BSS is on your team)
-and IBM Z (only include if a Z BSS is on your team — otherwise note it as a co-sell flag).
+**Optional additional brands — add based on your team composition:**
+
+Check the "Custom Brand Pages" section in BOB_INSTRUCTIONS.md before generating.
+If a custom brand is defined there, generate an additional brand page for it alongside
+the 4 defaults. The total file count increases by 1 per custom brand added.
+
+| Brand | Include when |
+|---|---|
+| Security | A dedicated Security BSS is on your team |
+| IBM Z / Mainframe | A Z BSS is on your team — otherwise flag Z accounts as co-sell in the Data & AI page |
+| Sustainability / ESG | Territory has regulated industries with carbon mandates (utilities, manufacturing, healthcare) |
+| Consulting / Services | A GBS or consulting overlay is co-selling with your team |
+| Any other brand | Your team has a specialist covering it and they will use the page |
+
+If a brand is NOT on this list for your territory, do not generate a page for it.
+A page no one uses adds noise — only build pages your team will open.
 
 ### What Each Account Card Contains
 
@@ -455,6 +471,49 @@ git push origin main
 ```
 
 GitHub Actions deploys automatically in approximately 30 seconds.
+
+---
+
+## Custom Brand Pages — Add Your Own
+
+The 4 default brand pages (Data & AI, Automation, Storage, Power & Hybrid Cloud) cover
+most territory team compositions. If your team includes additional brand specialists or
+overlays, add them here. Bob will generate an extra brand page for each one defined below.
+
+**To add a custom brand page:**
+1. Copy the template block below and fill in all fields
+2. Bob reads this section before generating Phase 3 and builds the extra page automatically
+3. The new brand page follows the exact same card structure as the 4 defaults
+4. A new tab is added to the `.brand-tabbar` nav on every Phase 3 page
+5. A new card is added to the `phase3.html` brand index
+
+**Custom Brand Page Template — copy and fill in:**
+
+```
+Brand Name: [e.g. Security]
+File Name: phase3-[slug].html  [e.g. phase3-security.html]
+Accent Color: [hex — pick one that matches the brand, e.g. #da1e28 for red]
+Tab Label: [short label for the nav tab, e.g. Security]
+Products Covered: [e.g. IBM QRadar, IBM Guardium, IBM Verify]
+Include when research shows: [signal words that trigger this brand — e.g. breach, ransomware, CMMC, HIPAA, SOC 2, zero trust]
+Territory Note: [one sentence on why this brand is relevant for your specific territory]
+```
+
+**Examples other teams have added:**
+
+- **Security** — `#da1e28` red · QRadar, Guardium, Verify · Use when territory has healthcare,
+  financial services, government contractors, or recent ransomware activity in the industry
+- **IBM Z / Mainframe** — `#6929c4` purple · IBM Z, z/OS, IBM LinuxONE · Use when territory
+  includes banks, insurers, or mainframe managed services partners
+- **Sustainability / ESG** — `#0e6027` dark green · IBM Envizi, Power energy efficiency,
+  Storage green infrastructure · Use when territory has utilities, manufacturing, or
+  regulated industries with carbon reduction mandates
+- **Consulting / GBS** — `#8a3ffc` violet · IBM Consulting, Garage · Use when a GBS
+  overlay is co-selling with your team and needs account-specific entry points
+
+**Custom Brand Pages Defined for This Territory:**
+
+[Add your custom brand blocks here — or leave blank to use the 4 defaults only]
 
 ---
 

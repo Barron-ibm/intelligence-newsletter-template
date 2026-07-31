@@ -124,6 +124,34 @@ a{text-decoration:none;}
 .cta-stor{background:#7c3aed;}
 .cta-pwr{background:#d97706;}
 
+/*
+   ADDING A CUSTOM BRAND PAGE?
+   
+   For each brand you add in BOB_INSTRUCTIONS.md "Custom Brand Pages" section,
+   Bob adds matching CSS classes here following the same pattern:
+   
+   Example — Security brand (red):
+   .accent-sec{background:#da1e28;}
+   .cta-sec{background:#b71c1c;}
+   .tab-active-sec{color:#fff;background:#da1e28;border-color:#da1e28;}
+   .signal-dot.filled-sec{background:#da1e28;}
+   .play-tag-sec{color:#7f1d1d;border-color:#fca5a5;background:#fef2f2;}
+   .acct-opening.open-sec{border-left-color:#da1e28;background:#fff1f2;}
+   .btn-snav-sec{background:#b71c1c;}
+   
+   Example — IBM Z brand (purple):
+   .accent-z{background:#6929c4;}
+   .cta-z{background:#491d8b;}
+   .tab-active-z{color:#fff;background:#6929c4;border-color:#6929c4;}
+   .signal-dot.filled-z{background:#6929c4;}
+   .play-tag-z{color:#3b0764;border-color:#d8b4fe;background:#faf5ff;}
+   .acct-opening.open-z{border-left-color:#6929c4;background:#faf5ff;}
+   .btn-snav-z{background:#491d8b;}
+   
+   Bob generates the correct CSS automatically from the accent color in the
+   custom brand block — you do not need to write these by hand.
+*/
+
 /* ══════════════════════════════════════════════════
    ACCOUNT CARD — used on all 4 brand pages
    Bob generates one card per account, in order.
