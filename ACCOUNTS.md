@@ -1,6 +1,8 @@
 # ACCOUNTS.md — Territory Account List
 # This is the source of truth Bob reads before generating every edition.
-# Fill in every field. Do not leave IBM Play or LinkedIn ID blank.
+# Fill in every field. You do NOT need to fill in IBM Play —
+# Bob determines the right play automatically from Tavily research.
+# LinkedIn ID and Logo File are the most important fields to get right.
 
 ---
 
@@ -28,8 +30,6 @@ Use this format for every account. Copy the block and repeat.
 - **Industry:** [e.g. Financial Services, Healthcare, Retail]
 - **HQ City, State:** [e.g. New York, NY]
 - **Account Type:** [Existing — Last 14 Days] or [New — Annual Deep Dive]
-- **Primary IBM Play:** [e.g. IBM Planning Analytics + watsonx]
-- **Supporting Plays:** [e.g. Data Fabric, AI Governance]
 - **Key Personas:** CFO, CIO, [3–5 industry-specific titles]
 - **LinkedIn Numeric ID:** [e.g. 6821] ← find this in Sales Navigator URL
 - **Logo File:** [e.g. acme.png] ← drop file in assets/logos/
@@ -45,8 +45,6 @@ Use this format for every account. Copy the block and repeat.
 - **Industry:**
 - **HQ City, State:**
 - **Account Type:**
-- **Primary IBM Play:**
-- **Supporting Plays:**
 - **Key Personas:**
 - **LinkedIn Numeric ID:**
 - **Logo File:**
@@ -62,8 +60,6 @@ Use this format for every account. Copy the block and repeat.
 - **Industry:**
 - **HQ City, State:**
 - **Account Type:**
-- **Primary IBM Play:**
-- **Supporting Plays:**
 - **Key Personas:**
 - **LinkedIn Numeric ID:**
 - **Logo File:**
@@ -79,8 +75,6 @@ Use this format for every account. Copy the block and repeat.
 - **Industry:**
 - **HQ City, State:**
 - **Account Type:**
-- **Primary IBM Play:**
-- **Supporting Plays:**
 - **Key Personas:**
 - **LinkedIn Numeric ID:**
 - **Logo File:**
@@ -96,8 +90,81 @@ Use this format for every account. Copy the block and repeat.
 - **Industry:**
 - **HQ City, State:**
 - **Account Type:**
-- **Primary IBM Play:**
-- **Supporting Plays:**
+- **Key Personas:**
+- **LinkedIn Numeric ID:**
+- **Logo File:**
+- **Notes:**
+
+---
+
+### Account 6
+
+- **Name:**
+- **Short Name:**
+- **Ticker:**
+- **Industry:**
+- **HQ City, State:**
+- **Account Type:**
+- **Key Personas:**
+- **LinkedIn Numeric ID:**
+- **Logo File:**
+- **Notes:**
+
+---
+
+### Account 7
+
+- **Name:**
+- **Short Name:**
+- **Ticker:**
+- **Industry:**
+- **HQ City, State:**
+- **Account Type:**
+- **Key Personas:**
+- **LinkedIn Numeric ID:**
+- **Logo File:**
+- **Notes:**
+
+---
+
+### Account 8
+
+- **Name:**
+- **Short Name:**
+- **Ticker:**
+- **Industry:**
+- **HQ City, State:**
+- **Account Type:**
+- **Key Personas:**
+- **LinkedIn Numeric ID:**
+- **Logo File:**
+- **Notes:**
+
+---
+
+### Account 9
+
+- **Name:**
+- **Short Name:**
+- **Ticker:**
+- **Industry:**
+- **HQ City, State:**
+- **Account Type:**
+- **Key Personas:**
+- **LinkedIn Numeric ID:**
+- **Logo File:**
+- **Notes:**
+
+---
+
+### Account 10
+
+- **Name:**
+- **Short Name:**
+- **Ticker:**
+- **Industry:**
+- **HQ City, State:**
+- **Account Type:**
 - **Key Personas:**
 - **LinkedIn Numeric ID:**
 - **Logo File:**

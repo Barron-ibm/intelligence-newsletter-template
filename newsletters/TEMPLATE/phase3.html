@@ -1,0 +1,587 @@
+<!-- ============================================================
+     SE HORIZON — PHASE 3 TEMPLATE (BRAND SPECIALIST PROSPECTING TOOL)
+     
+     Phase 3 is a MULTI-FILE output. Bob generates 5 HTML files:
+       phase3.html           — Brand index landing page (this file is the model)
+       phase3-data-ai.html   — Data & AI brand page
+       phase3-automation.html — Automation brand page
+       phase3-storage.html   — Storage brand page
+       phase3-power-cloud.html — Power & Hybrid Cloud brand page
+     
+     All 5 files are saved into newsletters/YYYY-MM-DD/ alongside phase1 and phase2.
+     
+     DO NOT edit account content here manually — edit ACCOUNTS.md and let Bob
+     regenerate. You CAN edit the CSS/design and brand accent colors below.
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- UPDATE: Replace territory name -->
+<title>SE Horizon | Phase 3 — Brand Index | [TERRITORY NAME]</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.6;background:#0f1c3a;color:#1f2328;}
+a{text-decoration:none;}
+
+/* ── STICKY TOP NAV ── */
+/* Shared across phase3.html and all 4 brand pages */
+.se-topbar{background:#161616;border-bottom:3px solid #0f62fe;padding:0 20px;height:46px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;}
+.se-topbar-left{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.se-topbar-ibm{font-size:18px;font-weight:900;color:#fff;letter-spacing:-0.5px;}
+.se-topbar-div{width:1px;height:16px;background:#393939;}
+.se-topbar-title{font-size:12px;font-weight:600;color:#a8c8ff;white-space:nowrap;}
+.se-topbar-badge{font-size:10px;font-weight:700;background:#0f62fe;color:#fff;padding:2px 9px;border-radius:20px;white-space:nowrap;}
+.se-topbar-links{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;}
+.se-topbar-links::-webkit-scrollbar{display:none;}
+.se-topbar-links a{font-size:11px;font-weight:600;color:rgba(255,255,255,0.55);padding:5px 10px;border-radius:3px;white-space:nowrap;text-decoration:none;border-bottom:2px solid transparent;}
+.se-topbar-links a:hover{color:#fff;background:rgba(255,255,255,0.07);}
+.se-topbar-links a.se-active{color:#fff;border-bottom-color:#0f62fe;}
+.se-topbar-links .se-divider{color:#393939;padding:0 4px;font-size:11px;user-select:none;}
+/* Sub-links (brand pages in Phase 3 nav) */
+.se-topbar-links a.se-sub{color:rgba(255,255,255,0.4);font-size:10px;}
+.se-topbar-links a.se-sub:hover{color:#a8c8ff;}
+.se-topbar-links a.se-sub.se-active{color:#a8c8ff;border-bottom-color:#a8c8ff;}
+.se-topbar-right{font-size:10px;color:#6f6f6f;white-space:nowrap;letter-spacing:0.05em;flex-shrink:0;display:none;}
+@media(min-width:700px){.se-topbar-right{display:block;}}
+
+/* ── STICKY BRAND TAB BAR (brand pages only — not the index) ── */
+/* Bob adds this on each brand page — sits below .se-topbar, top:46px */
+.brand-tabbar{background:#1a1a2e;border-bottom:1px solid rgba(255,255,255,0.08);padding:0 20px;height:40px;display:flex;align-items:center;gap:4px;position:sticky;top:46px;z-index:190;overflow-x:auto;scrollbar-width:none;}
+.brand-tabbar::-webkit-scrollbar{display:none;}
+.brand-tab{font-size:11px;font-weight:700;color:rgba(255,255,255,0.45);padding:4px 14px;border-radius:3px;white-space:nowrap;cursor:pointer;border:1px solid transparent;}
+.brand-tab:hover{color:#fff;background:rgba(255,255,255,0.06);}
+/* Active tab — Bob sets --brand-color inline or via class */
+.brand-tab.tab-active-dai{color:#fff;background:#0f62fe;border-color:#0f62fe;}
+.brand-tab.tab-active-auto{color:#fff;background:#35a057;border-color:#42be65;}
+.brand-tab.tab-active-stor{color:#fff;background:#7c3aed;border-color:#8b5cf6;}
+.brand-tab.tab-active-pwr{color:#fff;background:#d97706;border-color:#f59e0b;}
+
+/* ── STICKY ACCOUNT NAV (brand pages only) ── */
+/* Bob generates one link per account on that brand page.
+   Green (#6ee08a) = new account, grey = existing, italic grey = supporting play */
+.acct-navbar{background:#161616;border-bottom:2px solid rgba(255,255,255,0.06);padding:0 12px;height:38px;display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#4c4c4c #262626;position:sticky;top:86px;z-index:180;}
+/* top: 46px (topbar) + 40px (brand tab bar) = 86px */
+.acct-navbar a{flex-shrink:0;font-size:10.5px;font-weight:600;color:#a8a8a8;padding:6px 12px;white-space:nowrap;text-decoration:none;border-right:1px solid #2e2e2e;}
+.acct-navbar a:hover{color:#fff;background:#262626;}
+.acct-navbar a.nav-new{color:#6ee08a;}
+.acct-navbar a.nav-supporting{color:#525252;font-style:italic;}
+
+/* ── PAGE SHELL ── */
+.page{max-width:900px;margin:0 auto 40px;background:#fff;overflow:hidden;box-shadow:0 4px 32px rgba(0,0,0,0.35);border-radius:4px;}
+
+/* ── COVER HEADER ── */
+.cover-head{display:flex;align-items:stretch;}
+.cover-left{background:#1a1a2e;min-width:160px;width:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 12px;gap:6px;}
+.cover-right{flex:1;background:#fff;padding:22px 28px;border-bottom:1px solid #e5e7eb;}
+.c-ibm-label{color:#fff;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-top:4px;}
+.c-dow{color:rgba(255,255,255,0.65);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;}
+.c-date{color:#fff;font-size:13px;font-weight:700;}
+.c-eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#57606a;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.c-eyebrow::before{content:'';display:inline-block;width:28px;height:2px;background:#0f62fe;}
+.c-title{font-size:26px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#1f2328;line-height:1.1;}
+.c-sub{font-size:11px;font-weight:500;color:#57606a;letter-spacing:1px;margin-top:4px;text-transform:uppercase;}
+.p3-badge{display:inline-block;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:3px;background:#0f62fe;color:#fff;margin-top:8px;}
+
+/* ── HERO BAND ── */
+.hero-band{background:#0f1c3a;padding:20px 28px;display:flex;align-items:center;gap:20px;border-top:3px solid #0f62fe;}
+.hero-band-text h2{font-size:16px;font-weight:800;color:#fff;margin-bottom:4px;}
+.hero-band-text p{font-size:12px;color:rgba(255,255,255,0.65);line-height:1.6;}
+
+/* ── CONTEXT STATS STRIP ── */
+.context-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:2px solid #e5e7eb;}
+.ctx-box{padding:16px 20px;border-right:1px solid #e5e7eb;}
+.ctx-box:last-child{border-right:none;}
+.ctx-label{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#57606a;margin-bottom:6px;}
+.ctx-val{font-size:20px;font-weight:800;color:#1f2328;}
+.ctx-note{font-size:10.5px;color:#57606a;margin-top:2px;}
+
+/* ── BRAND CARDS GRID (index page only) ── */
+.brand-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:28px;background:#f7f8fa;border-top:2px solid #e5e7eb;}
+.brand-card{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.09);border:1px solid #e5e7eb;display:flex;flex-direction:column;}
+.brand-card-top{padding:18px 20px 14px;flex:1;}
+.brand-card-accent{height:5px;}
+.brand-card-title{font-size:16px;font-weight:900;color:#1f2328;margin-bottom:4px;letter-spacing:-0.2px;}
+.brand-card-sub{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#57606a;margin-bottom:12px;}
+.brand-card-desc{font-size:12px;color:#424a53;line-height:1.6;margin-bottom:14px;}
+.brand-card-accounts{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;}
+.acct-pill{font-size:9.5px;font-weight:600;padding:3px 8px;border-radius:99px;border:1px solid #e5e7eb;color:#57606a;background:#f7f8fa;}
+.acct-pill.new-pill{color:#1a7a3a;border-color:rgba(26,122,58,0.3);background:#f0faf4;}
+.brand-card-cta{display:block;text-align:center;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:10px 16px;color:#fff;border-top:1px solid rgba(0,0,0,0.08);}
+.brand-card-cta:hover{opacity:0.9;}
+
+/* ── BRAND ACCENT COLORS ── */
+/* These set the 5px top border stripe on each brand card */
+.accent-dai{background:#0f62fe;}
+.accent-auto{background:#42be65;}
+.accent-stor{background:#8b5cf6;}
+.accent-pwr{background:#f59e0b;}
+/* CTA button backgrounds */
+.cta-dai{background:#0f62fe;}
+.cta-auto{background:#35a057;}
+.cta-stor{background:#7c3aed;}
+.cta-pwr{background:#d97706;}
+
+/* ══════════════════════════════════════════════════
+   ACCOUNT CARD — used on all 4 brand pages
+   Bob generates one card per account, in order.
+   ══════════════════════════════════════════════════ */
+
+/* Primary play section label */
+.brand-section-label{padding:10px 24px;background:#f7f8fa;border-top:2px solid #e5e7eb;border-bottom:1px solid #e5e7eb;}
+.brand-section-label-text{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#57606a;}
+
+/* Account card wrapper */
+.acct-card{border-bottom:2px solid #e5e7eb;padding:20px 24px;}
+/* Supporting play cards are visually dimmed */
+.acct-card.supporting{background:#fafafa;border-bottom-style:dashed;opacity:0.82;}
+
+/* Card header row: account name + badges + signal dots */
+.acct-card-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.acct-card-name{font-size:17px;font-weight:900;color:#1f2328;letter-spacing:-0.3px;}
+.badge-new-acct{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:3px;background:#dcfce7;color:#14532d;border:1px solid #86efac;}
+.badge-existing{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:3px;background:#f0f4ff;color:#3730a3;border:1px solid #c7d2fe;}
+.badge-supporting{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:3px;background:#f7f8fa;color:#57606a;border:1px solid #d0d7de;}
+/* Signal dots: 1–5 filled circles. Bob sets data-signal="N" on .signal-dots */
+.signal-dots{display:flex;gap:3px;margin-left:auto;}
+.signal-dot{width:9px;height:9px;border-radius:50%;background:#e5e7eb;}
+.signal-dot.filled-dai{background:#0f62fe;}
+.signal-dot.filled-auto{background:#42be65;}
+.signal-dot.filled-stor{background:#8b5cf6;}
+.signal-dot.filled-pwr{background:#f59e0b;}
+
+/* Trigger row */
+.acct-trigger{margin-bottom:12px;}
+.acct-trigger-label{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#57606a;margin-bottom:3px;}
+.acct-trigger-text{font-size:12.5px;color:#1f2328;line-height:1.5;}
+
+/* Verbatim opening line — adapted from phase2 talk-track */
+.acct-opening{margin-bottom:14px;padding:10px 14px;background:#f0f4ff;border-left:4px solid #0f62fe;border-radius:0 4px 4px 0;}
+/* Brand-colored left border — Bob sets inline or via class */
+.acct-opening.open-dai{border-left-color:#0f62fe;background:#f0f4ff;}
+.acct-opening.open-auto{border-left-color:#42be65;background:#f0faf4;}
+.acct-opening.open-stor{border-left-color:#8b5cf6;background:#faf5ff;}
+.acct-opening.open-pwr{border-left-color:#f59e0b;background:#fffbeb;}
+.acct-opening-text{font-size:12.5px;color:#1e3a8a;line-height:1.6;font-style:italic;}
+
+/* Product tags */
+.acct-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.play-tag{font-size:10px;font-weight:700;padding:3px 10px;border-radius:99px;border:1.5px solid;white-space:nowrap;}
+.play-tag-dai{color:#0f62fe;border-color:#bfdbfe;background:#eff6ff;}
+.play-tag-auto{color:#166534;border-color:#86efac;background:#f0fdf4;}
+.play-tag-stor{color:#5b21b6;border-color:#c4b5fd;background:#faf5ff;}
+.play-tag-pwr{color:#92400e;border-color:#fcd34d;background:#fffbeb;}
+
+/* Who to Call row */
+.acct-who{margin-bottom:14px;}
+.acct-who-label{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#57606a;margin-bottom:6px;}
+.persona-pill{display:inline-block;font-size:10.5px;font-weight:600;padding:3px 10px;margin:2px 3px 2px 0;border-radius:99px;background:#f7f8fa;border:1px solid #d0d7de;color:#1f2328;}
+
+/* Cadence indicator */
+.cadence-tag{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:3px;display:inline-block;margin-left:6px;}
+.cadence-w1{background:#dcfce7;color:#14532d;}
+.cadence-w2{background:#dbeafe;color:#1e40af;}
+.cadence-w3{background:#fef3c7;color:#92400e;}
+
+/* Action buttons row */
+.acct-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-intel{font-size:10px;font-weight:800;padding:7px 14px;border-radius:4px;background:#f0f4ff;color:#0f62fe;border:1.5px solid #bfdbfe;letter-spacing:0.5px;white-space:nowrap;}
+.btn-intel:hover{background:#dbeafe;}
+.btn-snav{font-size:10px;font-weight:800;padding:7px 14px;border-radius:4px;color:#fff;letter-spacing:0.5px;white-space:nowrap;}
+/* Brand-colored SNav button */
+.btn-snav-dai{background:#0f62fe;}
+.btn-snav-auto{background:#35a057;}
+.btn-snav-stor{background:#7c3aed;}
+.btn-snav-pwr{background:#d97706;}
+
+/* ── BOTTOM DISCOVERY STRIP (per brand page, below all cards) ── */
+.discovery-strip{padding:20px 24px;background:#1a1a2e;border-top:3px solid #0f62fe;}
+.disc-label{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#a8c8ff;margin-bottom:8px;}
+.disc-question{font-size:13px;color:#fff;font-style:italic;line-height:1.6;margin-bottom:10px;}
+.disc-note{font-size:11px;color:rgba(255,255,255,0.55);}
+
+/* ── FOOTER ── */
+.page-footer{background:#f7f8fa;border-top:1px solid #e5e7eb;padding:10px 28px;display:flex;justify-content:space-between;align-items:center;}
+.footer-brand{font-size:11px;font-weight:700;color:#1f2328;}
+.footer-brand span{color:#0f62fe;}
+.footer-made{font-size:10px;color:#aab0b8;}
+
+/* ── SCROLL MARGIN — clears sticky nav stack ── */
+/* Bob adds scroll-margin-top to every anchored account section */
+/* Top nav (46px) + brand tab bar (40px) + account nav (38px) = 124px + 12px buffer */
+.acct-card-anchor{scroll-margin-top:150px;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:680px){
+  .brand-grid{grid-template-columns:1fr;}
+  .context-strip{grid-template-columns:1fr;}
+  .ctx-box{border-right:none;border-bottom:1px solid #e5e7eb;}
+  .cover-head{flex-direction:column;}
+  .cover-left{width:100%;flex-direction:row;justify-content:flex-start;padding:14px 18px;}
+  .acct-card-header{flex-wrap:wrap;}
+  .signal-dots{margin-left:0;}
+}
+
+@media print{
+  .se-topbar,.brand-tabbar,.acct-navbar{display:none;}
+  body{background:#fff;}
+  .page{box-shadow:none;margin-bottom:20px;}
+  .acct-actions{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     PHASE 3 BRAND INDEX — phase3.html
+     
+     Bob updates: date, territory name, account count,
+     brand card account pills (new vs existing), CTA links.
+     ═══════════════════════════════════════════════════════ -->
+
+<!-- Sticky Top Nav — Bob updates date and territory; Phase 3 links are active -->
+<!-- NOTE TO BOB: On each BRAND PAGE, update se-active to the relevant brand sub-link -->
+<div class="se-topbar">
+  <div class="se-topbar-left">
+    <span class="se-topbar-ibm">IBM</span>
+    <div class="se-topbar-div"></div>
+    <span class="se-topbar-title">SE Horizon</span>
+    <span class="se-topbar-badge">Phase 3</span>
+  </div>
+  <div class="se-topbar-links">
+    <!-- Bob adds link back to index.html if applicable -->
+    <a href="phase1.html">Phase 1</a>
+    <a href="phase2.html">Phase 2</a>
+    <a href="phase3.html" class="se-active">Phase 3</a>
+    <span class="se-divider">|</span>
+    <!-- Bob sets se-active on the relevant sub-link for each brand page -->
+    <a href="phase3-data-ai.html" class="se-sub">Data &amp; AI</a>
+    <a href="phase3-automation.html" class="se-sub">Automation</a>
+    <a href="phase3-storage.html" class="se-sub">Storage</a>
+    <a href="phase3-power-cloud.html" class="se-sub">Power &amp; Cloud</a>
+  </div>
+  <!-- Bob updates territory and date -->
+  <span class="se-topbar-right">[Territory] SE · [Month DD, YYYY]</span>
+</div>
+
+<div class="page">
+
+  <!-- Cover Header — Bob updates date, day of week, territory name, account count -->
+  <div class="cover-head">
+    <div class="cover-left">
+      <!-- IBM Bob icon SVG — do not change -->
+      <svg width="60" height="60" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="18" y="22" width="44" height="36" rx="8" fill="#0f62fe"/>
+        <rect x="18" y="30" width="44" height="14" fill="#0353d9"/>
+        <rect x="26" y="33" width="10" height="8" rx="2" fill="#ffffff"/>
+        <rect x="44" y="33" width="10" height="8" rx="2" fill="#ffffff"/>
+        <rect x="29" y="35" width="4" height="4" rx="1" fill="#0f62fe"/>
+        <rect x="47" y="35" width="4" height="4" rx="1" fill="#0f62fe"/>
+        <rect x="28" y="48" width="24" height="4" rx="2" fill="#a8c8ff"/>
+        <rect x="34" y="58" width="12" height="6" rx="2" fill="#0f62fe"/>
+        <rect x="37" y="10" width="6" height="12" rx="3" fill="#0f62fe"/>
+        <circle cx="40" cy="8" r="4" fill="#a8c8ff"/>
+        <rect x="8" y="32" width="10" height="8" rx="3" fill="#0f62fe"/>
+        <rect x="62" y="32" width="10" height="8" rx="3" fill="#0f62fe"/>
+        <rect x="24" y="43" width="32" height="2" rx="1" fill="rgba(168,200,255,0.4)"/>
+      </svg>
+      <div class="c-ibm-label">IBM</div>
+      <!-- Bob updates day of week and date -->
+      <div class="c-dow">[DAY]</div>
+      <div class="c-date">[Month DD, YYYY]</div>
+    </div>
+    <div class="cover-right">
+      <div class="c-eyebrow">SE Horizon &nbsp;·&nbsp; Brand Specialist Tool</div>
+      <div class="c-title">Phase 3 — Brand Index</div>
+      <!-- Bob updates account count and territory name -->
+      <div class="c-sub">[N] Accounts · 4 Brand Pages · [Territory] Territory</div>
+      <span class="p3-badge">Brand Specialist Prospecting</span>
+    </div>
+  </div>
+
+  <!-- Hero Band — Bob updates date and territory description -->
+  <div class="hero-band">
+    <!-- Hexagon icon -->
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" flex-shrink="0" style="flex-shrink:0;">
+      <rect width="44" height="44" rx="4" fill="#0f62fe" opacity="0.15"/>
+      <path d="M22 8 L36 16 L36 28 L22 36 L8 28 L8 16 Z" stroke="#a8c8ff" stroke-width="1.5" fill="none"/>
+      <circle cx="22" cy="22" r="5" fill="#0f62fe"/>
+      <line x1="22" y1="8" x2="22" y2="17" stroke="#a8c8ff" stroke-width="1.5"/>
+      <line x1="22" y1="27" x2="22" y2="36" stroke="#a8c8ff" stroke-width="1.5"/>
+      <line x1="8" y1="16" x2="17" y2="20" stroke="#a8c8ff" stroke-width="1.5"/>
+      <line x1="27" y1="24" x2="36" y2="28" stroke="#a8c8ff" stroke-width="1.5"/>
+      <line x1="36" y1="16" x2="27" y2="20" stroke="#a8c8ff" stroke-width="1.5"/>
+      <line x1="17" y1="24" x2="8" y2="28" stroke="#a8c8ff" stroke-width="1.5"/>
+    </svg>
+    <div class="hero-band-text">
+      <!-- Bob updates title with date and description with territory context -->
+      <h2>Brand Specialist Prospecting Tool — [Month DD, YYYY]</h2>
+      <p>Open your brand page to see every account in the [Territory] SE territory, a verbatim opening line, urgency signal, and a direct Sales Navigator link. All account intelligence drawn from Phase 2. ✦ = New Account (Annual Deep Dive).</p>
+    </div>
+  </div>
+
+  <!-- Context Stats — Bob updates numbers from ACCOUNTS.md -->
+  <div class="context-strip">
+    <div class="ctx-box">
+      <div class="ctx-label">Total Accounts</div>
+      <!-- Bob fills from ACCOUNTS.md total count -->
+      <div class="ctx-val">[N]</div>
+      <div class="ctx-note">Across all 4 brand pages</div>
+    </div>
+    <div class="ctx-box">
+      <div class="ctx-label">New Accounts ✦</div>
+      <!-- Bob fills from ACCOUNTS.md count of type=New -->
+      <div class="ctx-val">[N]</div>
+      <div class="ctx-note">Annual Deep Dive additions</div>
+    </div>
+    <div class="ctx-box">
+      <div class="ctx-label">Brand Pages</div>
+      <div class="ctx-val">4</div>
+      <div class="ctx-note">D&amp;AI · Auto · Storage · Power</div>
+    </div>
+  </div>
+
+  <!-- Brand Cards Grid — Bob fills account pills from ACCOUNTS.md + play assignments -->
+  <div class="brand-grid">
+
+    <!-- DATA & AI card -->
+    <div class="brand-card">
+      <div class="brand-card-accent accent-dai"></div>
+      <div class="brand-card-top">
+        <div class="brand-card-title">Data &amp; AI</div>
+        <div class="brand-card-sub">Planning Analytics · watsonx · Data Fabric · AI Governance</div>
+        <!-- Bob writes a 2-sentence description of the D&AI landscape in the territory -->
+        <div class="brand-card-desc">[Bob writes why Data &amp; AI is the dominant play for this territory — FP&amp;A pain, M&amp;A integration, AI governance mandates. 2 sentences max.]</div>
+        <!-- Bob generates one pill per account that has a D&AI play (primary or supporting).
+             new-pill class for new accounts (type=New in ACCOUNTS.md) -->
+        <div class="brand-card-accounts">
+          <span class="acct-pill">[Account 1]</span>
+          <span class="acct-pill">[Account 2]</span>
+          <span class="acct-pill new-pill">✦ [New Account]</span>
+          <!-- Bob adds all accounts with D&AI plays here -->
+        </div>
+      </div>
+      <a href="phase3-data-ai.html" class="brand-card-cta cta-dai">Open Data &amp; AI Page →</a>
+    </div>
+
+    <!-- AUTOMATION card -->
+    <div class="brand-card">
+      <div class="brand-card-accent accent-auto"></div>
+      <div class="brand-card-top">
+        <div class="brand-card-title">Automation</div>
+        <div class="brand-card-sub">IBM Automation · Process AI · Workflow Orchestration</div>
+        <!-- Bob writes territory-specific automation landscape -->
+        <div class="brand-card-desc">[Bob writes the automation angle for this territory — workforce scheduling, field ops, claims, cost-takeout. 2 sentences max.]</div>
+        <div class="brand-card-accounts">
+          <span class="acct-pill">[Account 1]</span>
+          <span class="acct-pill new-pill">✦ [New Account]</span>
+          <!-- Bob adds all accounts with Automation plays here -->
+        </div>
+      </div>
+      <a href="phase3-automation.html" class="brand-card-cta cta-auto">Open Automation Page →</a>
+    </div>
+
+    <!-- STORAGE card -->
+    <div class="brand-card">
+      <div class="brand-card-accent accent-stor"></div>
+      <div class="brand-card-top">
+        <div class="brand-card-title">Storage</div>
+        <div class="brand-card-sub">IBM Storage · FlashSystem · Data Infrastructure</div>
+        <!-- Bob writes territory-specific storage landscape -->
+        <div class="brand-card-desc">[Bob writes the storage angle for this territory — data volume growth, post-M&amp;A infrastructure, Power+Storage stacks. 2 sentences max.]</div>
+        <div class="brand-card-accounts">
+          <span class="acct-pill">[Account 1]</span>
+          <span class="acct-pill new-pill">✦ [New Account]</span>
+          <!-- Bob adds all accounts with Storage plays here -->
+        </div>
+      </div>
+      <a href="phase3-storage.html" class="brand-card-cta cta-stor">Open Storage Page →</a>
+    </div>
+
+    <!-- POWER & HYBRID CLOUD card -->
+    <div class="brand-card">
+      <div class="brand-card-accent accent-pwr"></div>
+      <div class="brand-card-top">
+        <div class="brand-card-title">Power &amp; Hybrid Cloud</div>
+        <div class="brand-card-sub">Power Systems · Red Hat OpenShift · Hybrid Cloud</div>
+        <!-- Bob writes territory-specific Power/Cloud landscape -->
+        <div class="brand-card-desc">[Bob writes the Power &amp; Cloud angle for this territory — spinoffs, Epic→Azure hybrid bridges, multi-office infrastructure, fund admin. 2 sentences max.]</div>
+        <div class="brand-card-accounts">
+          <span class="acct-pill">[Account 1]</span>
+          <span class="acct-pill new-pill">✦ [New Account]</span>
+          <!-- Bob adds all accounts with Power or Hybrid Cloud plays here -->
+        </div>
+      </div>
+      <a href="phase3-power-cloud.html" class="brand-card-cta cta-pwr">Open Power &amp; Cloud Page →</a>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <!-- Bob updates territory and date -->
+    <div class="footer-brand">SE <span>Horizon</span> · Phase 3 Brand Index · [Month DD, YYYY]</div>
+    <div class="footer-made">Made with IBM Bob</div>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SAMPLE BRAND PAGE STRUCTURE
+     The section below shows Bob how to build each brand page.
+     
+     Bob creates 4 separate HTML files:
+       phase3-data-ai.html
+       phase3-automation.html
+       phase3-storage.html
+       phase3-power-cloud.html
+     
+     Each file follows the structure shown below.
+     Replace [BRAND NAME], [BRAND-CLASS], etc. with actual values.
+     ═══════════════════════════════════════════════════════
+
+NOTE TO BOB — BRAND PAGE GENERATION INSTRUCTIONS:
+
+For each brand page:
+
+1. STICKY NAVIGATION STACK (3 layers, all sticky):
+   Layer 1 — .se-topbar: same as above, se-active on "Phase 3"
+             se-sub.se-active set on the relevant brand sub-link
+   Layer 2 — .brand-tabbar: 4 tabs, active tab gets tab-active-[brand] class
+   Layer 3 — .acct-navbar: one anchor link per account on THIS page
+             Green (.nav-new) for new accounts, grey for existing, italic grey (.nav-supporting) for supporting plays
+
+2. BRAND HERO: same .cover-head structure but .c-title = brand name, .p3-badge shows brand color
+
+3. PRIMARY PLAYS SECTION:
+   For each account with this brand as PRIMARY play:
+   - .brand-section-label with "Primary Plays — [Brand Name]" label
+   - .acct-card.acct-card-anchor id="[account-key]" (e.g. id="sgws")
+   - scroll-margin-top:150px applied via .acct-card-anchor class
+   
+   Inside each card:
+   a) Header row: account name + NEW/EXISTING badge + 1-5 signal dots (brand color)
+   b) TRIGGER: one specific event creating urgency for THIS brand at THIS account
+      Adapted from phase2 "Why Now?" bullets — pick the ONE most relevant to this brand
+   c) OPENING LINE: verbatim quote adapted from phase2 .talk-track-text for this brand
+      Use .acct-opening.open-[brand] class for brand-colored left border
+   d) PRODUCT TAGS: brand-specific IBM products as .play-tag.play-tag-[brand] pills
+   e) WHO TO CALL: 3-4 persona pills (.persona-pill) most relevant to THIS brand
+      + cadence tag if applicable (.cadence-w1/w2/w3)
+   f) ACTION BUTTONS:
+      - "Full Intel →" links to phase2.html#[anchor-id] (new tab)
+      - "Open Sales Navigator ↗" uses SNav URL from ACCOUNTS.md LinkedIn ID
+        class .btn-snav.btn-snav-[brand], target="_blank" rel="noopener"
+
+4. SUPPORTING PLAYS SECTION (below primary):
+   Same card anatomy but .acct-card.supporting (dashed border, dimmed)
+   .brand-section-label with "Supporting Plays" label
+   Only include accounts where this brand is a supporting (not primary) play
+
+5. BOTTOM DISCOVERY STRIP (.discovery-strip):
+   - One territory-wide discovery question for this brand
+   - A one-line territory context note (why this brand matters in your specific market)
+
+SIGNAL DOT COUNTS (Bob determines from research):
+  5 dots = immediate, time-sensitive trigger (active procurement, earnings week, breach)
+  4 dots = strong signal with near-term opening (CFO transition, post-M&A integration)
+  3 dots = solid signal, standard selling motion (hiring expansion, analyst coverage)
+  2 dots = moderate signal, longer cycle (industry headwind, steady state)
+  1 dot  = awareness only, no near-term opening
+
+CADENCE TAGS (Bob pulls from phase2 message cadence section):
+  .cadence-w1 = Week 1 email recommended NOW
+  .cadence-w2 = Week 2 LinkedIn
+  .cadence-w3 = Week 3 phone/follow-up
+
+ACCOUNT MAPPING — Bob determines brand assignments from ACCOUNTS.md plays.
+For each account the play determined in Step 4 of BOB_INSTRUCTIONS.md assigns it to:
+  Primary Play  → main section of that brand's page
+  Supporting #1 → supporting section of that brand's page
+  Supporting #2 → supporting section of another brand's page (if relevant)
+
+BRAND PAGE ANATOMY EXAMPLE (shown for ONE card — replicate for all accounts):
+
+<div class="page" style="margin-top:0;">
+
+  [se-topbar — same as index, se-sub.se-active on this brand]
+
+  [brand-tabbar — tab-active-dai on "Data & AI" tab for phase3-data-ai.html]
+
+  [acct-navbar — one link per account on this page]
+
+  [cover-head — c-title = "Data & AI", p3-badge color = IBM blue]
+
+  <div class="brand-section-label">
+    <span class="brand-section-label-text">Primary Plays — Data &amp; AI</span>
+  </div>
+
+  <div class="acct-card acct-card-anchor" id="[account-key]">
+    <div class="acct-card-header">
+      <span class="acct-card-name">[Account Name]</span>
+      <span class="badge-new-acct">✦ New</span>   OR   <span class="badge-existing">Existing</span>
+      <div class="signal-dots">
+        <div class="signal-dot filled-dai"></div>
+        <div class="signal-dot filled-dai"></div>
+        <div class="signal-dot filled-dai"></div>
+        <div class="signal-dot filled-dai"></div>
+        <div class="signal-dot"></div>
+      </div>
+    </div>
+    <div class="acct-trigger">
+      <div class="acct-trigger-label">Trigger</div>
+      <div class="acct-trigger-text">[One specific event creating urgency — from phase2 Why Now? bullets]</div>
+    </div>
+    <div class="acct-opening open-dai">
+      <div class="acct-opening-text">"[Verbatim opening line — adapted from phase2 talk track, specific to D&AI play at this account. 2–3 sentences.]"</div>
+    </div>
+    <div class="acct-tags">
+      <span class="play-tag play-tag-dai">[IBM Product 1]</span>
+      <span class="play-tag play-tag-dai">[IBM Product 2]</span>
+    </div>
+    <div class="acct-who">
+      <div class="acct-who-label">Who to Call</div>
+      <span class="persona-pill">[CFO]</span>
+      <span class="persona-pill">[VP Finance]</span>
+      <span class="persona-pill">[CIO]</span>
+      <span class="cadence-tag cadence-w1">Week 1</span>
+    </div>
+    <div class="acct-actions">
+      <a href="phase2.html#[account-anchor]" class="btn-intel" target="_blank" rel="noopener">Full Intel →</a>
+      <a href="https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_COMPANY%2Cvalues%3AList((id%3A[LINKEDIN_ID]%2CselectionType%3AINCLUDED)))))"
+         class="btn-snav btn-snav-dai" target="_blank" rel="noopener">Open Sales Navigator ↗</a>
+    </div>
+  </div>
+
+  [... more .acct-card blocks for remaining accounts ...]
+
+  <div class="brand-section-label">
+    <span class="brand-section-label-text">Supporting Plays — Data &amp; AI</span>
+  </div>
+
+  <div class="acct-card supporting acct-card-anchor" id="[account-key]-sup">
+    [same card anatomy as primary but dimmed — .badge-supporting replaces NEW/EXISTING badge]
+  </div>
+
+  <div class="discovery-strip">
+    <div class="disc-label">Discovery Question — Data &amp; AI</div>
+    <div class="disc-question">"[Bob writes a territory-wide discovery question that opens a Data &amp; AI conversation — specific to the industries and pain points in this territory. Written in quotes, ready to deliver.]"</div>
+    <div class="disc-note">[One line: why D&AI is the right first motion for this territory]</div>
+  </div>
+
+  <div class="page-footer">
+    <div class="footer-brand">SE <span>Horizon</span> · Data &amp; AI · [Month DD, YYYY]</div>
+    <div class="footer-made">Made with IBM Bob</div>
+  </div>
+
+</div>
+
+END OF BRAND PAGE STRUCTURE EXAMPLE
+Bob replicates the above pattern for Automation, Storage, and Power & Hybrid Cloud,
+swapping brand colors, class suffixes (-auto, -stor, -pwr), and account sets.
+-->
+
+</body>
+</html>

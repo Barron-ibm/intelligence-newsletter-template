@@ -106,8 +106,10 @@ Tell the user:
 - Headquarters city and state
 - Whether this is an account you actively cover (Existing) or a new one
   you want a full annual deep dive on (New)
-- The primary IBM play you want to lead with
 - The key personas you want to target (CFO, CIO, and 2-3 industry-specific titles)
+
+You do NOT need to provide IBM plays — I will determine the right play for every
+account automatically from live research. That is one less thing to prepare.
 
 You can give me all accounts at once or one at a time. I will confirm each one
 before moving on."
@@ -239,11 +241,17 @@ se-horizon/
 │   └── logos/                    ← Drop account logo files here
 ├── newsletters/
 │   ├── TEMPLATE/                 ← Blank templates Bob uses for first edition
-│   │   ├── phase1.html
-│   │   └── phase2.html
+│   │   ├── phase1.html           ← Weekly Pulse template
+│   │   ├── phase2.html           ← Intel Brief template
+│   │   └── phase3.html           ← Brand Specialist tool template + generation guide
 │   └── YYYY-MM-DD/               ← One folder per edition (Bob creates these)
 │       ├── phase1.html           ← Weekly Pulse
-│       └── phase2.html           ← Intel Brief
+│       ├── phase2.html           ← Intel Brief
+│       ├── phase3.html           ← Brand Index landing page
+│       ├── phase3-data-ai.html   ← Data & AI brand page
+│       ├── phase3-automation.html ← Automation brand page
+│       ├── phase3-storage.html   ← Storage brand page
+│       └── phase3-power-cloud.html ← Power & Hybrid Cloud brand page
 └── .github/
     └── workflows/
         └── deploy.yml            ← GitHub Actions auto-deploy (already configured)
@@ -268,6 +276,33 @@ One full page per account covering:
 - LinkedIn Sales Navigator button — pre-filtered to exact company, region, seniority
 - 3-week outreach cadence — email, LinkedIn, phone
 - Talk track — ready to deliver in a call
+
+**Brand Specialist Prospecting Tool (phase3.html + 4 brand pages)**
+Five HTML files that organize every account by IBM brand track — Data & AI,
+Automation, Storage, and Power & Hybrid Cloud. Any IBM brand specialist or overlay
+seller can open their page and instantly see:
+- Every account in the territory relevant to their brand
+- A verbatim opening line (ready to deliver on the first call)
+- The specific urgency trigger for that brand at that account right now
+- IBM product tags specific to the play
+- Who to call — personas most relevant to their brand
+- Direct Sales Navigator link pre-filtered to the company
+- A "Full Intel →" link to the deep-dive in phase2
+
+Phase 3 is built automatically from the same research and ACCOUNTS.md data used
+for phase1 and phase2 — Bob generates all 5 files in the same step.
+
+**File output per edition:**
+```
+newsletters/YYYY-MM-DD/
+├── phase1.html              ← Weekly Pulse
+├── phase2.html              ← Intel Brief
+├── phase3.html              ← Brand Index landing page
+├── phase3-data-ai.html      ← Data & AI brand page
+├── phase3-automation.html   ← Automation brand page
+├── phase3-storage.html      ← Storage brand page
+└── phase3-power-cloud.html  ← Power & Hybrid Cloud brand page
+```
 
 ---
 

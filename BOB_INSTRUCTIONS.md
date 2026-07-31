@@ -358,15 +358,95 @@ Never fabricate sources.
 
 ---
 
-## Step 7 — Update index.html
+## Step 7 — Write phase3.html and Brand Pages (Brand Specialist Prospecting Tool)
+
+Use the blank template at `newsletters/TEMPLATE/phase3.html` as the structural reference.
+For subsequent editions copy the previous issue's phase3.html files as the base.
+
+Phase 3 is a **multi-file output** — Bob generates 5 HTML files saved alongside phase1 and phase2:
+
+| File | Purpose |
+|---|---|
+| `phase3.html` | Brand index landing page — 4 brand cards, entry point |
+| `phase3-data-ai.html` | Data & AI brand page — all accounts with a D&AI play |
+| `phase3-automation.html` | Automation brand page — accounts with Automation plays |
+| `phase3-storage.html` | Storage brand page — accounts with Storage plays |
+| `phase3-power-cloud.html` | Power & Hybrid Cloud brand page — accounts with Power/OpenShift plays |
+
+### Brand Assignment Rules
+
+After completing Step 4 (play selection), assign each account to brand pages:
+- Primary Play → primary section of that brand page
+- Supporting Play 1 → supporting section of that brand page
+- Supporting Play 2 → supporting section of a second brand page (if relevant)
+
+Every account appears on at least one brand page. An account can appear on multiple
+brand pages — once as a primary card, and again as a supporting card on another page.
+
+Data & AI plays cover Planning Analytics, watsonx, watsonx.data, Data Fabric, AI Governance.
+Automation plays cover IBM Automation, Process AI, Workflow Orchestration.
+Storage plays cover IBM Storage, FlashSystem, Data Infrastructure.
+Power & Hybrid Cloud plays cover IBM Power Systems, Red Hat OpenShift, Hybrid Cloud.
+
+**Brands NOT included:** Security (only include if a dedicated Security BSS is on your team)
+and IBM Z (only include if a Z BSS is on your team — otherwise note it as a co-sell flag).
+
+### What Each Account Card Contains
+
+For every account on every brand page, Bob writes:
+
+1. **Header row** — account name, NEW/EXISTING badge, signal dots (1–5)
+   - 5 dots = immediate trigger (active procurement, earnings week, breach)
+   - 4 dots = strong near-term opening (CFO transition, post-M&A integration)
+   - 3 dots = solid signal, standard selling motion (hiring expansion)
+   - 2 dots = moderate signal, longer cycle
+   - 1 dot = awareness only
+
+2. **Trigger** — one specific event from phase2 "Why Now?" bullets that creates urgency
+   for THIS brand at THIS account. One sentence, specific and dated.
+
+3. **Verbatim opening line** — adapted from phase2 talk track for this brand.
+   2–3 sentences in quotes, ready to deliver on first call or email.
+   Brand-colored left border (.acct-opening.open-[dai/auto/stor/pwr]).
+
+4. **Product tags** — brand-specific IBM products as pill tags
+   (.play-tag.play-tag-[dai/auto/stor/pwr])
+
+5. **Who to Call** — 3–4 persona pills most relevant to THIS brand at this account
+   + cadence tag if Week 1 email is recommended right now
+
+6. **Action buttons**:
+   - "Full Intel →" — deep-links to account anchor in `phase2.html#[anchor-id]`
+   - "Open Sales Navigator ↗" — SNav URL built from ACCOUNTS.md LinkedIn ID
+
+### Bottom Discovery Strip (per brand page)
+
+Below all account cards on each brand page, write a `.discovery-strip` containing:
+- One territory-wide discovery question for this brand (in quotes, ready to deliver)
+- One sentence: why this brand matters specifically in your territory
+
+### Sticky Navigation Stack (3 layers on each brand page)
+
+Layer 1 (top: 0) — `.se-topbar` with Phase 3 active and the brand sub-link active
+Layer 2 (top: 46px) — `.brand-tabbar` with the active brand tab highlighted
+Layer 3 (top: 86px) — `.acct-navbar` with one anchor link per account on this page
+Account links: green for new accounts, grey for existing, italic grey for supporting plays.
+Every account card uses `scroll-margin-top: 150px` (`.acct-card-anchor` class) to clear the nav stack.
+
+Save all 5 files to `newsletters/YYYY-MM-DD/`.
+
+---
+
+## Step 8 — Update index.html
 
 1. Add new issue card at TOP of `.issue-list` with new date, issue number, one-line summary
 2. Remove `badge-latest` and `latest` class from the previous issue card
 3. Update the placeholder card to show the next upcoming issue date (new date + 14 days)
+4. If this is the first issue with Phase 3, add a Phase 3 entry point link to the issue card
 
 ---
 
-## Step 8 — Commit and Push
+## Step 9 — Commit and Push
 
 ```bash
 git add newsletters/YYYY-MM-DD/ index.html
